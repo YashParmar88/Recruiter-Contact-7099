@@ -16,3 +16,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+
+// Temporary route to verify Day 4 design system
+Route::get('/design-test', function () {
+    return view('design-test');
+});
