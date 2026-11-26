@@ -9,15 +9,31 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
+// Home URL redirects to Dashboard if logged in, else Login
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : redirect()->route('login');
 });
 
-// Registration routes (only for guests)
-Route::get('/register', [AuthController::class, 'showRegister'])->middleware('guest')->name('register');
-Route::post('/register', [AuthController::class, 'register'])->middleware('guest');
+// Guest-only Authentication routes
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
 
-// Temporary route to verify Day 4 design system
-Route::get('/design-test', function () {
-    return view('design-test');
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+});
+
+// Protected routes (Login required)
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
+
+    Route::get('/design-test', function () {
+        return view('design-test');
+    });
 });
