@@ -990,3 +990,116 @@ textarea.form-control {
         padding: 32px 24px;
     }
 }
+
+
+/* ---------- Companies Card Grid (Page 9) ---------- */
+.companies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.company-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.company-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.company-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.company-card-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: inline-block;
+}
+
+.company-card-name:hover {
+    color: var(--primary-text);
+}
+
+.company-card-city {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.company-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.avatar-stack {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 28px;
+}
+
+.avatar-sm {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+}
+
+.count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--grey-text);
+    background-color: #FFFFFF;
+    white-space: nowrap;
+}
+
+.company-square-indigo { background-color: #EEF2FF; color: #4F46E5; }
+.company-square-green  { background-color: #ECFDF3; color: #027A48; }
+.company-square-amber  { background-color: #FEF3C7; color: #B54708; }
+.company-square-pink   { background-color: #FCE7F3; color: #C11574; }
+.company-square-blue   { background-color: #E0F2FE; color: #0369A1; }
+.company-square-coral  { background-color: #FEE4E2; color: #B42318; }
+
+.form-card-narrow {
+    max-width: 680px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+@media (max-width: 1024px) {
+    .companies-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .companies-grid {
+        grid-template-columns: 1fr;
+    }
+}
