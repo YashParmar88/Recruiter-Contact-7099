@@ -1103,3 +1103,31 @@ textarea.form-control {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ---------- Split Form Layout (Add/Edit Recruiter — Page 6 & 7) ---------- */
+.split-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+    align-items: start;
+}
+
+.split-form-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tips-text {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 960px) {
+    .split-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

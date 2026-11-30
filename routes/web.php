@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\RecruiterController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -34,7 +35,7 @@ Route::middleware('auth')->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
-    // Companies routes (Full CRUD + soft delete confirm)
+    // Companies routes
     Route::get('/companies', [CompanyController::class, 'index'])->name('companies.index');
     Route::get('/companies/create', [CompanyController::class, 'create'])->name('companies.create');
     Route::post('/companies', [CompanyController::class, 'store'])->name('companies.store');
@@ -43,6 +44,10 @@ Route::middleware('auth')->group(function () {
     Route::put('/companies/{id}', [CompanyController::class, 'update'])->name('companies.update');
     Route::get('/companies/{id}/delete', [CompanyController::class, 'confirmDelete'])->name('companies.delete');
     Route::delete('/companies/{id}', [CompanyController::class, 'destroy'])->name('companies.destroy');
+
+    // Recruiters routes (Day 9: create & store)
+    Route::get('/recruiters/create', [RecruiterController::class, 'create'])->name('recruiters.create');
+    Route::post('/recruiters', [RecruiterController::class, 'store'])->name('recruiters.store');
 
     Route::get('/design-test', function () {
         return view('design-test');
