@@ -9,6 +9,48 @@ use Illuminate\Validation\Rule;
 
 class RecruiterController extends Controller
 {
+    // List recruiters with status tabs, search, source filter, and pagination
+    public function index(Request $request)
+    {
+        $user = auth()->user();
+
+        // Status tab counts
+        $counts = [
+            'all' => $user->recruiters()->count(),
+            'Active' => $user->recruiters()->where('status', 'Active')->count(),
+            'New' => $user->recruiters()->where('status', 'New')->count(),
+            'Cold' => $user->recruiters()->where('status', 'Cold')->count(),
+        ];
+
+        $query = $user->recruiters()->with('company')->latest();
+
+        // Filter by status tab
+        if ($request->filled('status') && in_array($request->status, Recruiter::STATUSES)) {
+            $query->where('status', $request->status);
+        }
+
+        // Filter by source dropdown
+        if ($request->filled('source') && in_array($request->source, Recruiter::SOURCES)) {
+            $query->where('source', $request->source);
+        }
+
+        // Search by recruiter name or company name
+        if ($request->filled('search')) {
+            $search = trim($request->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhereHas('company', function ($cq) use ($search) {
+                      $cq->where('name', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        // 5 recruiters per page (matches Page 4)
+        $recruiters = $query->paginate(5)->withQueryString();
+
+        return view('recruiters.index', compact('recruiters', 'counts'));
+    }
+
     // Show Add Recruiter form
     public function create(Request $request)
     {

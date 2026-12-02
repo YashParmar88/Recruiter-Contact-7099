@@ -45,7 +45,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/companies/{id}/delete', [CompanyController::class, 'confirmDelete'])->name('companies.delete');
     Route::delete('/companies/{id}', [CompanyController::class, 'destroy'])->name('companies.destroy');
 
-    // Recruiters routes (Day 9: create & store)
+    // Recruiters routes (Day 10: list + Day 9: create & store)
+    Route::get('/recruiters', [RecruiterController::class, 'index'])->name('recruiters.index');
     Route::get('/recruiters/create', [RecruiterController::class, 'create'])->name('recruiters.create');
     Route::post('/recruiters', [RecruiterController::class, 'store'])->name('recruiters.store');
 
