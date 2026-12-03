@@ -110,4 +110,73 @@ class RecruiterController extends Controller
 
         return redirect($target)->with('success', 'Recruiter added successfully.');
     }
+
+    // Show single recruiter profile (404 if owned by another user)
+    public function show($id)
+    {
+        $recruiter = auth()->user()
+            ->recruiters()
+            ->with(['company', 'interactions'])
+            ->findOrFail($id);
+
+        return view('recruiters.show', compact('recruiter'));
+    }
+
+    // Show Edit Recruiter form
+    public function edit($id)
+    {
+        $recruiter = auth()->user()->recruiters()->findOrFail($id);
+        $companies = auth()->user()->companies()->orderBy('name')->get();
+
+        return view('recruiters.edit', compact('recruiter', 'companies'));
+    }
+
+    // Validate and update recruiter
+    public function update(Request $request, $id)
+    {
+        $recruiter = auth()->user()->recruiters()->findOrFail($id);
+        $userId = auth()->id();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => [
+                'required',
+                'email',
+                'regex:/^[^\s@]+@[^\s@]+\.[^\s@]+$/',
+                'max:150',
+                Rule::unique('recruiters', 'email')
+                    ->ignore($recruiter->id)
+                    ->where(function ($query) use ($userId) {
+                        return $query->where('user_id', $userId)->whereNull('deleted_at');
+                    }),
+            ],
+            'phone' => ['nullable', 'digits:10'],
+            'designation' => ['nullable', 'string', 'max:100'],
+            'linkedin_url' => ['nullable', 'url', 'max:255'],
+            'city' => ['nullable', 'string', 'max:100'],
+            'company_id' => [
+                'nullable',
+                Rule::exists('companies', 'id')->where(function ($query) use ($userId) {
+                    return $query->where('user_id', $userId)->whereNull('deleted_at');
+                }),
+            ],
+            'source' => ['required', Rule::in(Recruiter::SOURCES)],
+            'status' => ['required', Rule::in(Recruiter::STATUSES)],
+            'notes' => ['nullable', 'string'],
+        ], [
+            'name.required' => 'Full name is required.',
+            'email.required' => 'Email is required.',
+            'email.email' => 'Enter a valid email address.',
+            'email.regex' => 'Enter a valid email address.',
+            'email.unique' => 'You already added a recruiter with this email.',
+            'phone.digits' => 'Phone must be exactly 10 digits.',
+            'linkedin_url.url' => 'Enter a valid URL, for example https://linkedin.com/in/username.',
+        ]);
+
+        $recruiter->update($validated);
+
+        return redirect()
+            ->route('recruiters.show', $recruiter)
+            ->with('success', 'Recruiter updated successfully.');
+    }
 }
