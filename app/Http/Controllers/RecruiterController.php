@@ -175,8 +175,29 @@ class RecruiterController extends Controller
 
         $recruiter->update($validated);
 
+        $recruiter->update($validated);
+
         return redirect()
             ->route('recruiters.show', $recruiter)
             ->with('success', 'Recruiter updated successfully.');
+    }
+
+    // Show Move to Trash confirmation page (No JS popup)
+    public function confirmDelete($id)
+    {
+        $recruiter = auth()->user()->recruiters()->findOrFail($id);
+
+        return view('recruiters.delete', compact('recruiter'));
+    }
+
+    // Soft-delete recruiter
+    public function destroy($id)
+    {
+        $recruiter = auth()->user()->recruiters()->findOrFail($id);
+        $recruiter->delete();
+
+        return redirect()
+            ->route('recruiters.index')
+            ->with('success', 'Recruiter moved to Trash.');
     }
 }
