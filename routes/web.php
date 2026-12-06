@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\InteractionController;
 use App\Http\Controllers\RecruiterController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,7 +46,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/companies/{id}/delete', [CompanyController::class, 'confirmDelete'])->name('companies.delete');
     Route::delete('/companies/{id}', [CompanyController::class, 'destroy'])->name('companies.destroy');
 
-    // Recruiters routes (Day 12: delete confirm & destroy)
+    // Recruiters routes
     Route::get('/recruiters', [RecruiterController::class, 'index'])->name('recruiters.index');
     Route::get('/recruiters/create', [RecruiterController::class, 'create'])->name('recruiters.create');
     Route::post('/recruiters', [RecruiterController::class, 'store'])->name('recruiters.store');
@@ -54,6 +55,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/recruiters/{id}', [RecruiterController::class, 'update'])->name('recruiters.update');
     Route::get('/recruiters/{id}/delete', [RecruiterController::class, 'confirmDelete'])->name('recruiters.delete');
     Route::delete('/recruiters/{id}', [RecruiterController::class, 'destroy'])->name('recruiters.destroy');
+
+    // Interactions routes (Day 13: index, create, store)
+    Route::get('/interactions', [InteractionController::class, 'index'])->name('interactions.index');
+    Route::get('/interactions/create', [InteractionController::class, 'create'])->name('interactions.create');
+    Route::post('/interactions', [InteractionController::class, 'store'])->name('interactions.store');
 
     Route::get('/design-test', function () {
         return view('design-test');
