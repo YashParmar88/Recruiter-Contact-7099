@@ -116,12 +116,16 @@ class RecruiterController extends Controller
     {
         $recruiter = auth()->user()
             ->recruiters()
-            ->with(['company', 'interactions'])
+            ->with([
+                'company',
+                'interactions' => function ($query) {
+                    $query->orderByDesc('interaction_date')->orderByDesc('id');
+                },
+            ])
             ->findOrFail($id);
 
         return view('recruiters.show', compact('recruiter'));
     }
-
     // Show Edit Recruiter form
     public function edit($id)
     {

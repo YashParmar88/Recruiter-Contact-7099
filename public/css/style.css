@@ -1448,3 +1448,37 @@ textarea.form-control {
         flex-direction: column;
     }
 }
+
+
+/* ---------- Recruiter Interaction Timeline (Page 5) ---------- */
+.timeline-month {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin: 18px 0 10px;
+}
+
+.timeline-month:first-child {
+    margin-top: 4px;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px 0;
+}
+
+.timeline-type {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-right: 6px;
+}
+
+.timeline-date {
+    font-size: 13px;
+    color: var(--text-muted);
+}

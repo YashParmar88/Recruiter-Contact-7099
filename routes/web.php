@@ -56,12 +56,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/recruiters/{id}/delete', [RecruiterController::class, 'confirmDelete'])->name('recruiters.delete');
     Route::delete('/recruiters/{id}', [RecruiterController::class, 'destroy'])->name('recruiters.destroy');
 
-    // Interactions routes (Day 13: index, create, store)
+   // Interactions routes (Full CRUD + soft delete confirm)
     Route::get('/interactions', [InteractionController::class, 'index'])->name('interactions.index');
     Route::get('/interactions/create', [InteractionController::class, 'create'])->name('interactions.create');
     Route::post('/interactions', [InteractionController::class, 'store'])->name('interactions.store');
-
-    Route::get('/design-test', function () {
-        return view('design-test');
+    Route::get('/interactions/{id}/edit', [InteractionController::class, 'edit'])->name('interactions.edit');
+    Route::put('/interactions/{id}', [InteractionController::class, 'update'])->name('interactions.update');
+    Route::get('/interactions/{id}/delete', [InteractionController::class, 'confirmDelete'])->name('interactions.delete');
+    Route::delete('/interactions/{id}', [InteractionController::class, 'destroy'])->name('interactions.destroy');
     });
-});
