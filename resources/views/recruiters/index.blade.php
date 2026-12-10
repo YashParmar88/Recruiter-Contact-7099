@@ -157,11 +157,10 @@
                                 <td><span class="source-tag">{{ $recruiter->source }}</span></td>
                                 <td><span class="pill {{ $statusClass }}"><span class="pill-dot"></span>{{ $recruiter->status }}</span></td>
                                 <td class="col-hide-mobile">
-                                    {{-- Dynamic freshness badge will be added on Day 15 --}}
-                                    <span class="pill pill-grey"><span class="pill-dot"></span>Inactive</span>
+                                    @include('partials.freshness-badge', ['recruiter' => $recruiter])
                                 </td>
                                 <td class="col-hide-mobile" style="color: var(--text-muted);">
-                                    Never
+                                    {{ $recruiter->last_contact_label }}
                                 </td>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 12px; justify-content: flex-end;">

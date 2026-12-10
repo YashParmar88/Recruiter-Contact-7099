@@ -9,7 +9,7 @@ use Illuminate\Validation\Rule;
 
 class RecruiterController extends Controller
 {
-    // List recruiters with status tabs, search, source filter, and pagination
+    // List recruiters with status tabs, search, source & freshness filters, and pagination
     public function index(Request $request)
     {
         $user = auth()->user();
@@ -22,7 +22,7 @@ class RecruiterController extends Controller
             'Cold' => $user->recruiters()->where('status', 'Cold')->count(),
         ];
 
-        $query = $user->recruiters()->with('company')->latest();
+        $query = $user->recruiters()->with(['company', 'interactions'])->latest();
 
         // Filter by status tab
         if ($request->filled('status') && in_array($request->status, Recruiter::STATUSES)) {
@@ -32,6 +32,28 @@ class RecruiterController extends Controller
         // Filter by source dropdown
         if ($request->filled('source') && in_array($request->source, Recruiter::SOURCES)) {
             $query->where('source', $request->source);
+        }
+
+        // Filter by calculated Freshness (Recently Contacted / Needs Follow-up / Inactive)
+        if ($request->filled('freshness')) {
+            $sevenDaysAgo = now()->subDays(7)->toDateString();
+            $thirtyDaysAgo = now()->subDays(30)->toDateString();
+
+            if ($request->freshness === 'Recently Contacted') {
+                $query->whereHas('interactions', function ($iq) use ($sevenDaysAgo) {
+                    $iq->where('interaction_date', '>=', $sevenDaysAgo);
+                });
+            } elseif ($request->freshness === 'Needs Follow-up') {
+                $query->whereHas('interactions', function ($iq) use ($thirtyDaysAgo) {
+                    $iq->where('interaction_date', '>=', $thirtyDaysAgo);
+                })->whereDoesntHave('interactions', function ($iq) use ($sevenDaysAgo) {
+                    $iq->where('interaction_date', '>=', $sevenDaysAgo);
+                });
+            } elseif ($request->freshness === 'Inactive') {
+                $query->whereDoesntHave('interactions', function ($iq) use ($thirtyDaysAgo) {
+                    $iq->where('interaction_date', '>=', $thirtyDaysAgo);
+                });
+            }
         }
 
         // Search by recruiter name or company name
@@ -126,6 +148,7 @@ class RecruiterController extends Controller
 
         return view('recruiters.show', compact('recruiter'));
     }
+
     // Show Edit Recruiter form
     public function edit($id)
     {
@@ -176,8 +199,6 @@ class RecruiterController extends Controller
             'phone.digits' => 'Phone must be exactly 10 digits.',
             'linkedin_url.url' => 'Enter a valid URL, for example https://linkedin.com/in/username.',
         ]);
-
-        $recruiter->update($validated);
 
         $recruiter->update($validated);
 

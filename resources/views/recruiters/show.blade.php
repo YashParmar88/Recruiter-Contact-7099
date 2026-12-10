@@ -49,7 +49,7 @@
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
                     <span class="pill {{ $statusClass }}"><span class="pill-dot"></span>{{ $recruiter->status }}</span>
                     {{-- Freshness badge will be upgraded on Day 15 --}}
-                    <span class="pill pill-grey"><span class="pill-dot"></span>Inactive</span>
+                   @include('partials.freshness-badge', ['recruiter' => $recruiter])
                     <span class="source-tag">{{ $recruiter->source }}</span>
                 </div>
             </div>
@@ -172,7 +172,7 @@
                             <circle cx="12" cy="12" r="10"></circle>
                             <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
-                        <span>Last contact Never</span>
+                        <span>Last contact {{ $recruiter->last_contact_label }}</span>
                     </div>
                 </div>
             </div>

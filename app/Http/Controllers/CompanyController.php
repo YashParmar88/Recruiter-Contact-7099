@@ -50,7 +50,7 @@ class CompanyController extends Controller
     {
         $company = auth()->user()
             ->companies()
-            ->with('recruiters')
+            ->with('recruiters.interactions')
             ->findOrFail($id);
 
         return view('companies.show', compact('company'));

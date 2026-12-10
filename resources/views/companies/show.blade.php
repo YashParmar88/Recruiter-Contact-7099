@@ -94,8 +94,7 @@
                                 <td><span class="source-tag">{{ $recruiter->source }}</span></td>
                                 <td><span class="pill {{ $statusClass }}"><span class="pill-dot"></span>{{ $recruiter->status }}</span></td>
                                 <td>
-                                    {{-- Freshness indicator badge will be upgraded on Day 15 --}}
-                                    <span class="pill pill-grey"><span class="pill-dot"></span>Inactive</span>
+                                    @include('partials.freshness-badge', ['recruiter' => $recruiter])
                                 </td>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 14px; justify-content: flex-end;">
