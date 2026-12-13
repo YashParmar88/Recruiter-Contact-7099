@@ -1482,3 +1482,142 @@ textarea.form-control {
     font-size: 13px;
     color: var(--text-muted);
 }
+
+
+/* ---------- Dashboard Analytics Grid & Bars (Page 3 & 26-29) ---------- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1.1fr;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.status-bar-item {
+    margin-bottom: 16px;
+}
+
+.status-bar-item:last-child {
+    margin-bottom: 0;
+}
+
+.status-bar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    margin-bottom: 6px;
+}
+
+.status-bar-label {
+    color: var(--grey-text);
+    font-weight: 500;
+}
+
+.status-bar-count {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--grey-bg);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+}
+
+.fill-active { background-color: var(--primary); }
+.fill-new    { background-color: var(--primary-end); }
+.fill-cold   { background-color: #98A2B3; }
+
+.card-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.view-all-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.view-all-link:hover {
+    color: var(--primary-text);
+}
+
+.followup-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-row);
+}
+
+.followup-row:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+}
+
+.followup-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.followup-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.stacked-bar {
+    width: 100%;
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--grey-bg);
+    overflow: hidden;
+    display: flex;
+    margin-bottom: 18px;
+}
+
+.stacked-green { background-color: var(--green-dot); height: 100%; }
+.stacked-amber { background-color: var(--amber-dot); height: 100%; }
+.stacked-grey  { background-color: #D0D5DD; height: 100%; }
+
+.legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    color: var(--text-body);
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
