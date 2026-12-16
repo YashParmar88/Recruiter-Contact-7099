@@ -5,6 +5,7 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InteractionController;
 use App\Http\Controllers\RecruiterController;
+use App\Http\Controllers\TrashController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -63,4 +64,9 @@ Route::middleware('auth')->group(function () {
     Route::put('/interactions/{id}', [InteractionController::class, 'update'])->name('interactions.update');
     Route::get('/interactions/{id}/delete', [InteractionController::class, 'confirmDelete'])->name('interactions.delete');
     Route::delete('/interactions/{id}', [InteractionController::class, 'destroy'])->name('interactions.destroy');
+    
+// Trash routes
+    Route::get('/trash', [TrashController::class, 'index'])->name('trash.index');
+    Route::post('/trash/{type}/{id}/restore', [TrashController::class, 'restore'])->name('trash.restore');
+    Route::delete('/trash/{type}/{id}', [TrashController::class, 'forceDelete'])->name('trash.forceDelete');
     });
