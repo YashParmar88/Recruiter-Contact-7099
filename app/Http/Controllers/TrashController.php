@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 class TrashController extends Controller
 {
-    // Show Trash page with tab counts (Day 17: Recruiters tab; Day 18 adds Companies & Interactions)
+    // Show Trash page for Recruiters, Companies, and Interactions tabs
     public function index(Request $request)
     {
         $tab = $request->query('tab', 'recruiters');
@@ -22,9 +22,20 @@ class TrashController extends Controller
             'interactions' => $user->interactions()->onlyTrashed()->count(),
         ];
 
-        $items = collect();
-
-        if ($tab === 'recruiters') {
+        if ($tab === 'companies') {
+            $items = $user->companies()
+                ->onlyTrashed()
+                ->orderByDesc('deleted_at')
+                ->get();
+        } elseif ($tab === 'interactions') {
+            $items = $user->interactions()
+                ->onlyTrashed()
+                ->with(['recruiter' => function ($query) {
+                    $query->withTrashed();
+                }])
+                ->orderByDesc('deleted_at')
+                ->get();
+        } else {
             $items = $user->recruiters()
                 ->onlyTrashed()
                 ->with('company')
@@ -49,6 +60,24 @@ class TrashController extends Controller
                 ->with('success', 'Recruiter restored successfully.');
         }
 
+        if ($type === 'companies') {
+            $company = $user->companies()->onlyTrashed()->findOrFail($id);
+            $company->restore();
+
+            return redirect()
+                ->route('trash.index', ['tab' => 'companies'])
+                ->with('success', 'Company restored successfully.');
+        }
+
+        if ($type === 'interactions') {
+            $interaction = $user->interactions()->onlyTrashed()->findOrFail($id);
+            $interaction->restore();
+
+            return redirect()
+                ->route('trash.index', ['tab' => 'interactions'])
+                ->with('success', 'Interaction restored successfully.');
+        }
+
         abort(404);
     }
 
@@ -64,6 +93,24 @@ class TrashController extends Controller
             return redirect()
                 ->route('trash.index', ['tab' => 'recruiters'])
                 ->with('success', 'Recruiter permanently deleted.');
+        }
+
+        if ($type === 'companies') {
+            $company = $user->companies()->onlyTrashed()->findOrFail($id);
+            $company->forceDelete();
+
+            return redirect()
+                ->route('trash.index', ['tab' => 'companies'])
+                ->with('success', 'Company permanently deleted.');
+        }
+
+        if ($type === 'interactions') {
+            $interaction = $user->interactions()->onlyTrashed()->findOrFail($id);
+            $interaction->forceDelete();
+
+            return redirect()
+                ->route('trash.index', ['tab' => 'interactions'])
+                ->with('success', 'Interaction permanently deleted.');
         }
 
         abort(404);
