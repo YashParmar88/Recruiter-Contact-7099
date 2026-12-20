@@ -5,6 +5,7 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InteractionController;
 use App\Http\Controllers\RecruiterController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TrashController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,6 +36,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Source Effectiveness Report route
+    Route::get('/reports/source', [ReportController::class, 'sourceEffectiveness'])->name('reports.source');
 
     // Companies routes
     Route::get('/companies', [CompanyController::class, 'index'])->name('companies.index');

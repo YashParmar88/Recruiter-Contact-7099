@@ -1621,3 +1621,85 @@ textarea.form-control {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ---------- Source Effectiveness Report (Page 13) ---------- */
+.best-source-banner {
+    background: linear-gradient(125deg, #3730A3 0%, #5B5BD6 55%, #7C5CFA 100%);
+    border-radius: var(--radius-card);
+    padding: 24px 28px;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-btn);
+}
+
+.best-source-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 6px;
+}
+
+.best-source-name {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.best-source-sub {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.best-source-star {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.funnel-track {
+    width: 100%;
+    min-width: 150px;
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--grey-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.funnel-replies {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background-color: #C7D2FE;
+    border-radius: var(--radius-pill);
+}
+
+.funnel-interviews {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: var(--radius-pill);
+}
+
+.report-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 14px;
+}
