@@ -95,9 +95,17 @@
                         <a href="{{ $deleteUrl }}" class="link-danger">Delete</a>
                     </div>
                 </div>
-            @empty
-                <div style="text-align: center; padding: 40px 16px; color: var(--text-muted);">
-                    No interactions logged yet. Use the form on the right to record your first conversation.
+         @empty
+                <div style="text-align: center; padding: 44px 16px;">
+                    <div class="empty-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">No interactions yet</h3>
+                    <p style="color: var(--text-muted); font-size: 13.5px;">
+                        Use the form on the right to log your first call, email, or interview.
+                    </p>
                 </div>
             @endforelse
         </div>

@@ -1703,3 +1703,35 @@ textarea.form-control {
     color: var(--text-muted);
     margin-top: 14px;
 }
+
+
+/* ---------- Final Mobile Polish (Pages 26-33) ---------- */
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filter-search-wrap {
+        flex: 1 1 100%;
+    }
+
+    .filter-select {
+        flex: 1 1 140px;
+    }
+
+    .followup-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .best-source-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 12px 14px;
+    }
+}

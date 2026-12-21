@@ -119,7 +119,7 @@
                             <th>Status</th>
                             <th class="col-hide-mobile">Freshness</th>
                             <th class="col-hide-mobile">Last contact</th>
-                            <th></th>
+                            <th class="col-hide-mobile"></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -162,7 +162,7 @@
                                 <td class="col-hide-mobile" style="color: var(--text-muted);">
                                     {{ $recruiter->last_contact_label }}
                                 </td>
-                                <td>
+                                <td class="col-hide-mobile">
                                     <div style="display: flex; align-items: center; gap: 12px; justify-content: flex-end;">
                                         <a href="{{ $viewUrl }}" class="link-action">View</a>
                                         <a href="{{ $editUrl }}" class="link-action">Edit</a>
