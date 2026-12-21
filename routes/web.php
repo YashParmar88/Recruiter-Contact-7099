@@ -37,9 +37,6 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Source Effectiveness Report route
-    Route::get('/reports/source', [ReportController::class, 'sourceEffectiveness'])->name('reports.source');
-
     // Companies routes
     Route::get('/companies', [CompanyController::class, 'index'])->name('companies.index');
     Route::get('/companies/create', [CompanyController::class, 'create'])->name('companies.create');
@@ -60,7 +57,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/recruiters/{id}/delete', [RecruiterController::class, 'confirmDelete'])->name('recruiters.delete');
     Route::delete('/recruiters/{id}', [RecruiterController::class, 'destroy'])->name('recruiters.destroy');
 
-   // Interactions routes (Full CRUD + soft delete confirm)
+    // Interactions routes
     Route::get('/interactions', [InteractionController::class, 'index'])->name('interactions.index');
     Route::get('/interactions/create', [InteractionController::class, 'create'])->name('interactions.create');
     Route::post('/interactions', [InteractionController::class, 'store'])->name('interactions.store');
@@ -68,9 +65,12 @@ Route::middleware('auth')->group(function () {
     Route::put('/interactions/{id}', [InteractionController::class, 'update'])->name('interactions.update');
     Route::get('/interactions/{id}/delete', [InteractionController::class, 'confirmDelete'])->name('interactions.delete');
     Route::delete('/interactions/{id}', [InteractionController::class, 'destroy'])->name('interactions.destroy');
-    
-// Trash routes
+
+    // Trash routes
     Route::get('/trash', [TrashController::class, 'index'])->name('trash.index');
     Route::post('/trash/{type}/{id}/restore', [TrashController::class, 'restore'])->name('trash.restore');
     Route::delete('/trash/{type}/{id}', [TrashController::class, 'forceDelete'])->name('trash.forceDelete');
-    });
+
+    // Source Effectiveness Report route
+    Route::get('/reports/source', [ReportController::class, 'sourceEffectiveness'])->name('reports.source');
+});
