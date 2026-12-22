@@ -1,66 +1,59 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# RecruiterHub — Recruiter Contact Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+RecruiterHub is a personal job-search CRM built with **Laravel 10**, **Blade**, **Plain CSS**, and **MySQL**. It helps job seekers track recruiters, their companies, every conversation/interview, follow-up freshness, and which hiring source generates the most interviews.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tech Stack
+- **Backend:** PHP 8.1+, Laravel 10 (MVC, Eloquent ORM, SoftDeletes, Manual Auth)
+- **Frontend:** HTML5, Blade Templates, Custom CSS (`public/css/style.css` — zero frameworks, zero JavaScript)
+- **Database:** MySQL (`recruiterhub`)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Key Modules
+1. **Authentication:** Manual Register, Login, and POST Logout using `Auth` facade and `auth`/`guest` middleware. Each user sees only their own data.
+2. **Companies:** Add, Card Grid List, Detail View (with recruiters), Edit, and Soft Delete confirmation.
+3. **Recruiters:** Add (pure CSS radio chips), Search (by recruiter or company), Status Tabs, Source & Freshness Filters, Pagination, Detail Profile, Edit, and Soft Delete.
+4. **Interactions:** Log Call, Email, Message, Meeting, or Interview (`?recruiter=ID` support), Type Filter Tabs, Month-grouped Timeline, Edit, and Soft Delete.
+5. **Freshness Indicator (Dynamic):** Calculated from the latest non-deleted interaction date:
+   - `0–7 days`: **Recently Contacted** (Green)
+   - `8–30 days`: **Needs Follow-up** (Amber)
+   - `>30 days` or no interaction: **Inactive** (Grey)
+6. **Dashboard:** Live stat cards, pure CSS status bars, stacked freshness bar, and prioritized Follow-up Today list with direct `Log` links.
+7. **Trash Recovery:** Dedicated 3-tab Trash (`Recruiters`, `Companies`, `Interactions`) with `Restore` and `Delete forever`.
+8. **Source Effectiveness Report:** Calculates reply rate and interviews per source, highlights the Best Source, draws dual-tone CSS funnel bars, and flags sources with `< 3` contacts as `Low data`.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Local Setup Instructions
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```bash
+# 1. Clone repository
+git clone https://github.com/YashParmar88/Recruiter-Contact-7099.git
+cd Recruiter-Contact-7099
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# 2. Install PHP dependencies
+composer install
 
-## Laravel Sponsors
+# 3. Configure environment
+cp .env.example .env
+php artisan key:generate
+# Set DB_DATABASE=recruiterhub, DB_USERNAME=root, SESSION_DRIVER=file in .env
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+# 4. Run migrations & optional demo seeder
+php artisan migrate
+php artisan db:seed
 
-### Premium Partners
+# 5. Start server
+php artisan serve
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### Demo Account (after `php artisan db:seed`)
+- **Email:** `yash@example.com`
+- **Password:** `password123`
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Run Automated Tests
+```bash
+php artisan test
+```
