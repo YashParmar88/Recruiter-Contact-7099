@@ -34,6 +34,9 @@ Route::middleware('guest')->group(function () {
 // Protected routes (Login required)
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/logout', function () {
+        return redirect()->route('dashboard');
+    });
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
